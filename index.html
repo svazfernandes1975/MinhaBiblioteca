@@ -602,7 +602,7 @@ function starString(r){
   const full = Math.floor(r), half = r > full ? 1 : 0;
   return '★'.repeat(full) + '½'.repeat(half) + '☆'.repeat(5-full-half);
 }
-function parseDate(d){ return d ? new Date(d.replace(/\//g,'-')) : null; }
+function parseDate(d){ if(!d) return null; const [y,m,dia] = d.split('/').map(Number); return new Date(y, m-1, dia); }
 function fmtDatePt(d){
   if(!d) return '—';
   const dt = parseDate(d);
