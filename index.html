@@ -633,6 +633,13 @@
    ]
   },
   {
+   "h": "O vice-campeão",
+   "p": [
+    "O segundo lugar tem dono, e ele costuma passar despercebido. John Grisham tem {a:John Grisham} livros e {pp:John Grisham} páginas no registro, e {ag:John Grisham|Suspense} deles são de suspense: é o maior nome do gênero mais lido da estante, à frente do próprio King ({ag:Stephen King|Suspense}). Se entrassem na conta os mais de 50 livros de Agatha Christie que ficaram fora do registro, Grisham cairia para terceiro, atrás de Christie e de King.",
+    "A relação de Sérgio com ele começou em inglês: *The Chamber*, em outubro de 2017, foi o primeiro, e os sete primeiros foram lidos no original. Depois vieram as traduções, e hoje Grisham empata com King como o autor mais lido em inglês, com {al:John Grisham|Inglês} livros cada um. As notas são de uma regularidade rara: {rc:John Grisham|4} livros com nota 4 e {rc:John Grisham|3} com nota 3, nenhum acima ou abaixo disso. Ele aparece em oito dos dez anos do registro, só faltando em 2024 e 2026. O padrão sugere um autor de confiança, que Sérgio procura sem esperar encantamento, e não um de paixão."
+   ]
+  },
+  {
    "h": "Quem ele realmente premia",
    "p": [
     "Se a pergunta é quem conquista o cinco estrelas, a resposta é Ken Follett. Ele só entrou na estante em julho de 2022, mas já soma {a:Ken Follett} livros, {pp:Ken Follett} páginas e a segunda nota média mais alta entre os autores com pelo menos cinco títulos: {ra:Ken Follett}, atrás apenas de Elena Ferrante ({ra:Elena Ferrante} em {a:Elena Ferrante} livros). Seis de seus livros receberam a nota máxima, o dobro de King, entre eles *Os Pilares da Terra* e as três partes da trilogia *O Século*.",
@@ -656,7 +663,7 @@
   {
    "h": "O retrato",
    "p": [
-    "Quem lê a estante de ponta a ponta encontra um leitor de histórias de fôlego (são {big:n} livros com 600 páginas ou mais), que prefere o português ({pl:Português}% do total, com {l:Inglês} títulos em inglês) e passeia por {s:distinctAuthors} autores sem deixar de voltar aos mesmos poucos. Fiel a Stephen King nos registros e a Agatha Christie fora deles, só aplaude de pé quando encontra um Ken Follett ou um Jorge Amado. Lê muito e avalia com severidade: apenas {s:fiveStarCount} livros, ou {five:p}% dos avaliados, ganharam cinco estrelas. A cada livro novo, este perfil é reescrito."
+    "Quem lê a estante de ponta a ponta encontra um leitor de histórias de fôlego (são {big:n} livros com 600 páginas ou mais), que prefere o português ({pl:Português}% do total, com {l:Inglês} títulos em inglês) e passeia por {s:distinctAuthors} autores sem deixar de voltar aos mesmos poucos. Fiel a Stephen King e a John Grisham nos registros e a Agatha Christie fora deles, só aplaude de pé quando encontra um Ken Follett ou um Jorge Amado. Lê muito e avalia com severidade: apenas {s:fiveStarCount} livros, ou {five:p}% dos avaliados, ganharam cinco estrelas. A cada livro novo, este perfil é reescrito."
    ]
   }
  ]
@@ -1433,6 +1440,8 @@ function renderProfile(){
     s:a=>num(a.split('.').reduce((o,k)=>o[k],STATS)),
     a:a=>num(byA(a).length), pa:a=>num(pct(byA(a).length)), pp:a=>num(byA(a).reduce((x,b)=>x+(b.p||0),0)), ra:a=>nota(avg(byA(a))),
     ag:a=>{const [x,g]=a.split('|'); return num(byA(x).filter(b=>b.g===g).length);},
+    al:a=>{const [x,l]=a.split('|'); return num(byA(x).filter(b=>b.lang===l).length);},
+    rc:a=>{const [x,r]=a.split('|'); return num(byA(x).filter(b=>b.r===Number(r)).length);},
     g:a=>num(byG(a).length), rg:a=>nota(avg(byG(a))),
     gy:a=>{const [g,y]=a.split('|'); return num(byG(g).filter(b=>yr(b)===y).length);},
     y:a=>num(byY(a).length), ps:a=>num(byY(a).reduce((x,b)=>x+(b.p||0),0)), ry:a=>nota(avg(byY(a))),
